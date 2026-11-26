@@ -17,7 +17,7 @@ export default function Navigation() {
       {/* トップナビ（デスクトップ） */}
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-surface-border hidden sm:block">
         <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" prefetch={false} className="flex items-center gap-2">
             <span className="text-2xl">💰</span>
             <span className="font-display font-bold text-primary text-lg">生活お金ナビ</span>
           </Link>
@@ -26,6 +26,7 @@ export default function Navigation() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={item.href === '/' ? false : undefined}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   pathname === item.href
                     ? 'bg-primary-light text-primary'
@@ -46,6 +47,7 @@ export default function Navigation() {
             <Link
               key={item.href}
               href={item.href}
+              prefetch={item.href === '/' ? false : undefined}
               className={`flex-1 flex flex-col items-center py-2 text-xs font-medium transition-colors ${
                 pathname === item.href
                   ? 'text-primary'
