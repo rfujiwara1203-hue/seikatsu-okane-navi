@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const articlePages: MetadataRoute.Sitemap = DEEP_DIVE_ARTICLES.map(article => ({
     url: `${SITE_URL}/deep-dive/${article.slug}`,
+    lastModified: article.updated ?? article.published,
     changeFrequency: 'monthly',
     priority: 0.9,
   }))

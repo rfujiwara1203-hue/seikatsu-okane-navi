@@ -5,12 +5,15 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: '事実！今の流行を調べてみた｜生活お金ナビ',
-  description: '電気自動車や0円ソーラーなど、今話題のテーマがなぜ広がっているのか、経済的にお得になる仕組み、どんな人に向いているかを、生活目線でゆるっと解説します。',
+  description: 'iDeCo改正・年末調整・0円ソーラー・ジェネリック家電など、今知っておきたいお金のテーマを、仕組み・向き不向き・注意点まで出典つきで解説します。',
 }
 
 function excerpt(text: string, len = 68) {
   return text.length > len ? text.slice(0, len) + '…' : text
 }
+
+// 新しい記事を上に表示する
+const articles = [...DEEP_DIVE_ARTICLES].sort((a, b) => b.published.localeCompare(a.published))
 
 export default function DeepDivePage() {
   return (
@@ -28,7 +31,7 @@ export default function DeepDivePage() {
         </header>
 
         <div className="space-y-3">
-          {DEEP_DIVE_ARTICLES.map(article => (
+          {articles.map(article => (
             <Link
               key={article.slug}
               href={`/deep-dive/${article.slug}`}
@@ -54,6 +57,7 @@ export default function DeepDivePage() {
                 {excerpt(article.background)}
               </p>
               <p className="text-[12px] font-bold text-primary">続きを読む →</p>
+              <p className="text-[11px] text-gray-400 mt-1">{article.published.replace(/-/g, '/')} 公開</p>
             </Link>
           ))}
         </div>

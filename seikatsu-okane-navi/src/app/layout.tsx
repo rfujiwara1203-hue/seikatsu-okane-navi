@@ -47,7 +47,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <script defer src="/_vercel/insights/script.js" />
+      </body>
     </html>
   )
 }

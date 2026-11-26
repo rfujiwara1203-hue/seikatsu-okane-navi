@@ -52,7 +52,7 @@ export default async function NewsPage() {
         {/* 情報源について */}
         <div className="text-xs text-gray-400 leading-relaxed bg-gray-50 rounded-xl p-3">
           <p className="font-medium mb-1">📡 情報源について</p>
-          <p>NHKニュース・こども家庭庁・総務省・経済産業省などの公的機関の情報を自動取得しています。
+          <p>日本銀行・金融庁・内閣府・厚生労働省・消費者庁などの公的機関の情報を自動取得しています。
           AI要約は参考情報です。重要事項は必ず元記事・公式サイトでご確認ください。</p>
           <p className="mt-1">ニュースは約1時間ごとに自動更新されます。</p>
         </div>

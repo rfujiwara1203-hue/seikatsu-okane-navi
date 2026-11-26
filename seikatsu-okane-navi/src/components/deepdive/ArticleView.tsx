@@ -46,6 +46,10 @@ export default function ArticleView({ article }: { article: DeepDiveArticle }) {
         ))}
       </div>
 
+      <p className="text-[11px] text-gray-400 mb-1">
+        公開日 {article.published.replace(/-/g, '/')}
+        {article.updated && article.updated !== article.published && `（更新 ${article.updated.replace(/-/g, '/')}）`}
+      </p>
       <h1 className="text-2xl font-display font-bold text-gray-800 leading-snug mb-2">
         {article.emoji} {article.title}
       </h1>
